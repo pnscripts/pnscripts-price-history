@@ -8,7 +8,7 @@ When the recorded history cannot prove the number, the plugin shows **nothing**.
 
 - WordPress.org slug / text domain: `pnscripts-price-history` (in review; renamed from PN Omnibus / `pnscripts-omnibus` in 1.0.2 and from PN Scripts Pricetrail / `pnscripts-pricetrail` in 1.0.3)
 - Requires: WordPress 6.5+, WooCommerce 9.0+, PHP 8.1+
-- Tested with: WordPress 7.1.2, WooCommerce 11.1.2 (and the minimum WordPress 6.5.12 + WooCommerce 9.0.4)
+- Tested with: WordPress 7.2, WooCommerce 11.4 (and the minimum WordPress 6.5.12 + WooCommerce 9.0.4)
 - License: GPL-2.0-or-later, © ПН СКРИПТС ЕООД (PN Scripts)
 
 This is the free edition (planned for WordPress.org). It has no locked features and makes no external requests.

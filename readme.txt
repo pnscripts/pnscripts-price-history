@@ -2,7 +2,7 @@
 Contributors: pnscripts
 Tags: lowest price, price history, discount, sale price, price indication
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.1
 Stable tag: 1.1.0
 License: GPLv2 or later
