@@ -270,7 +270,6 @@ final class Command {
 		$product = wc_get_product( absint( $args[0] ?? 0 ) );
 		if ( ! $product instanceof WC_Product ) {
 			WP_CLI::error( 'Product not found.' );
-			exit;
 		}
 		return $product;
 	}

@@ -88,8 +88,10 @@ final class LifecycleTest extends TestCase {
 	}
 
 	public function test_network_activation_resumes_every_paused_site(): void {
-		$this->options[2][ Lifecycle::PAUSED_OPTION ] = time() - 3600;
-		$this->options[3][ Lifecycle::PAUSED_OPTION ] = time() - 7200;
+		// One clock reading: the resume window starts at the stored pause time, so the test must not read the clock again.
+		$now                                          = time();
+		$this->options[2][ Lifecycle::PAUSED_OPTION ] = $now - 3600;
+		$this->options[3][ Lifecycle::PAUSED_OPTION ] = $now - 7200;
 
 		Lifecycle::activate( true );
 
@@ -100,7 +102,7 @@ final class LifecycleTest extends TestCase {
 			$this->assertSame( Backfill::MODE_RESUME, $this->options[ $site ][ Lifecycle::PENDING_OPTION ] ?? null );
 			$this->assertArrayNotHasKey( Lifecycle::PAUSED_OPTION, $this->options[ $site ] );
 		}
-		$this->assertSame( time() - 7200, $this->options[3][ PriceRecorder::RESUME_OPTION ]['from'] );
+		$this->assertSame( $now - 7200, $this->options[3][ PriceRecorder::RESUME_OPTION ]['from'] );
 		$this->assertArrayNotHasKey( PriceRecorder::RESUME_OPTION, $this->options[1], 'A site that was never paused has no gap.' );
 	}
 }
