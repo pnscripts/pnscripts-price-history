@@ -89,7 +89,7 @@ final class LifecycleTest extends TestCase {
 
 	public function test_network_activation_resumes_every_paused_site(): void {
 		// One clock reading: the resume window starts at the stored pause time, so the test must not read the clock again.
-		$now                                          = time();
+		$now = time();
 		$this->options[2][ Lifecycle::PAUSED_OPTION ] = $now - 3600;
 		$this->options[3][ Lifecycle::PAUSED_OPTION ] = $now - 7200;
 
